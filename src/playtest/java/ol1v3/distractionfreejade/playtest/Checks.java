@@ -1,5 +1,6 @@
 package ol1v3.distractionfreejade.playtest;
 
+import ol1v3.distractionfreejade.jade.CrouchOnlyPlugin;
 import ol1v3.distractionfreejade.platform.Platform;
 import ol1v3.comparator.api.CheckSet;
 
@@ -14,5 +15,8 @@ public final class Checks implements CheckSet {
         // `java mod_loaded` is built into Comparator. Add one check for each feature you want checked in game:
         ol1v3.comparator.api.Checks.register("platform", () -> ol1v3.comparator.api.Checks.result(Platform.get() != null,
             "platform " + (Platform.get() == null ? "missing" : Platform.get().loader())));
+        // java jade SHOWN | HIDDEN: what the ray trace callback last did with Jade's target
+        ol1v3.comparator.api.Checks.registerWithArgument("jade", arg -> ol1v3.comparator.api.Checks.equal("jade",
+            CrouchOnlyPlugin.Decision.valueOf(arg.trim()), CrouchOnlyPlugin.lastDecision));
     }
 }

@@ -1,0 +1,31 @@
+# Distraction Free Jade: Jade's tooltip only while crouching.
+hud on
+cmd time set 6000
+cmd weather clear
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+cmd tp @a 0.5 -60 0.5 -90 30
+cmd setblock 2 -60 0 minecraft:crafting_table
+wait 40
+
+java mod_loaded
+java mod_present jade
+
+# Standing: Jade sees the crafting table but shows nothing.
+wait 20
+java jade HIDDEN
+shot standing
+
+# Crouching: the tooltip is back.
+hold key.sneak 80
+wait 30
+java jade SHOWN
+shot crouching
+wait 60
+
+# Standing up hides it again.
+wait 20
+java jade HIDDEN
+shot standing_again
+
+logged director_ran /\[playtest\] finished/
