@@ -12,7 +12,7 @@
   "entrypoints": {
     "main": ["ol1v3.distractionfreejade.platform.fabric.FabricEntry"],
     "client": ["ol1v3.distractionfreejade.platform.fabric.FabricClientEntry"],
-    "jade": ["ol1v3.distractionfreejade.jade.CrouchOnlyPlugin"]
+    "jade": ["ol1v3.distractionfreejade.jade.DfjJadePlugin"]
   },
   "mixins": ["distraction_free_jade.mixins.json"],
   "depends": {

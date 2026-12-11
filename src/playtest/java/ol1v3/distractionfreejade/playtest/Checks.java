@@ -1,6 +1,7 @@
 package ol1v3.distractionfreejade.playtest;
 
-import ol1v3.distractionfreejade.jade.CrouchOnlyPlugin;
+import ol1v3.distractionfreejade.DfjConfig;
+import ol1v3.distractionfreejade.jade.Visibility;
 import ol1v3.distractionfreejade.platform.Platform;
 import ol1v3.comparator.api.CheckSet;
 
@@ -17,6 +18,21 @@ public final class Checks implements CheckSet {
             "platform " + (Platform.get() == null ? "missing" : Platform.get().loader())));
         // java jade SHOWN | HIDDEN: what the ray trace callback last did with Jade's target
         ol1v3.comparator.api.Checks.registerWithArgument("jade", arg -> ol1v3.comparator.api.Checks.equal("jade",
-            CrouchOnlyPlugin.Decision.valueOf(arg.trim()), CrouchOnlyPlugin.lastDecision));
+            Visibility.Decision.valueOf(arg.trim()), Visibility.lastDecision));
+        // java stare <seconds> <fade millis>: set both and restart the stare timer
+        ol1v3.comparator.api.Checks.registerWithArgument("stare", arg -> {
+            String[] parts = arg.trim().split("\\s+");
+            DfjConfig.stareSeconds = Double.parseDouble(parts[0]);
+            DfjConfig.fadeInMillis = Integer.parseInt(parts[1]);
+            Visibility.restartStare();
+            return ol1v3.comparator.api.Checks.result(true, "stare " + DfjConfig.stareSeconds + " s, fade " + DfjConfig.fadeInMillis + " ms");
+        });
+        // java alpha <min> <max>: the tooltip's fade is in that range
+        ol1v3.comparator.api.Checks.registerWithArgument("alpha", arg -> {
+            String[] parts = arg.trim().split("\\s+");
+            float alpha = Visibility.alpha();
+            return ol1v3.comparator.api.Checks.result(alpha >= Float.parseFloat(parts[0]) && alpha <= Float.parseFloat(parts[1]),
+                "alpha " + alpha);
+        });
     }
 }

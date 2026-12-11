@@ -11,20 +11,35 @@ wait 40
 java mod_loaded
 java mod_present jade
 
-# Standing: Jade sees the crafting table but shows nothing.
+# Stare at the table for 3 s, with a slow 3 s fade so the screenshots catch it.
+java stare 3 3000
 wait 20
 java jade HIDDEN
 shot standing
-
-# Crouching: the tooltip is back.
-hold key.sneak 80
-wait 30
+wait 50
 java jade SHOWN
-shot crouching
-wait 60
+java alpha 0.05 0.6
+shot fading
+wait 70
+java alpha 1 1
+shot stared
 
-# Standing up hides it again.
-wait 20
+# Looking away and back starts the stare over (20 s from here on, so the rest is about crouching).
+java stare 20 250
+look 90 30
+wait 10
+look -90 30
+wait 10
+java jade HIDDEN
+
+# Crouching shows it at once, without a fade.
+hold key.sneak 40
+wait 10
+java jade SHOWN
+java alpha 1 1
+shot crouching
+wait 40
+wait 5
 java jade HIDDEN
 shot standing_again
 

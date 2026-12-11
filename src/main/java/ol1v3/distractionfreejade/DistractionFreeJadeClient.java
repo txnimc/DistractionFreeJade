@@ -7,6 +7,7 @@ public final class DistractionFreeJadeClient {
     }
 
     public static void init() {
+        DfjConfig.load();
         DistractionFreeJade.LOG.info("{} client ready", DistractionFreeJade.NAME);
     }
 }
