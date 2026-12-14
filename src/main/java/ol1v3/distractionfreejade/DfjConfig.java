@@ -16,7 +16,7 @@ public final class DfjConfig {
     /** Show Jade after looking at the same block for {@link #stareSeconds}, without crouching. */
     public static volatile boolean showAfterStaring = true;
     /** How long to look at one block before Jade shows. */
-    public static volatile double stareSeconds = 3.0;
+    public static volatile double stareSeconds = 1.5;
     /** How long Jade takes to fade in after staring. 0 shows it at once. */
     public static volatile int fadeInMillis = 250;
 
