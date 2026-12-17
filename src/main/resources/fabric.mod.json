@@ -19,6 +19,7 @@
     "fabricloader": ">=${fabric_loader}",
     "minecraft": "${mc_range}",
     "jade": "*",
+    "txnilib": ">=2.0.0",
     "java": ">=${java}"
   }
 }

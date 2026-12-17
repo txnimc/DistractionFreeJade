@@ -6,9 +6,9 @@ Hides Jade's tooltip unless you are crouching.
 - Look at the same block for 1.5 seconds and Jade fades in over 250 ms, without crouching.
 - Uses the sneak key, so toggle-sneak works, and a low ceiling that forces the crouching pose does not count.
 - While the tooltip is hidden, Jade also skips asking the server for its extra data.
-- Client only. Needs Jade.
+- Client only. Needs Jade and TxniLib.
 
-Settings are in `config/distraction_free_jade.json`: `showAfterStaring`, `stareSeconds` (1.5), `fadeInMillis` (250).
+Settings are in `config/distraction_free_jade-client.toml` (needs TxniLib): Enabled (turns the whole mod on or off), Show After Staring, Stare Seconds (1.5), Fade In Millis (250).
 
 Built from one source tree for Fabric, NeoForge and Forge across Minecraft versions with
 [Stonecutter](https://stonecutter.kikugie.dev/). See

@@ -27,3 +27,10 @@ mandatory = true
 versionRange = "[0,)"
 ordering = "NONE"
 side = "CLIENT"
+
+[[dependencies.${id}]]
+modId = "txnilib"
+mandatory = true
+versionRange = "[2.0.0,)"
+ordering = "AFTER"
+side = "CLIENT"

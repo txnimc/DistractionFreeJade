@@ -6,12 +6,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import ol1v3.distractionfreejade.DfjConfig;
+import ol1v3.distractionfreejade.config.AllConfigs;
+import ol1v3.distractionfreejade.config.CClient;
 
 /**
  * Decides whether Jade may show (once per client tick, from Jade's ray trace) and how opaque it is (every frame).
- * Crouching shows it at once. Looking at the same block, at the same position, for {@link DfjConfig#stareSeconds}
- * shows it too, fading in over {@link DfjConfig#fadeInMillis}.
+ * Crouching shows it at once. Looking at the same block, at the same position, for "Stare Seconds"
+ * shows it too, fading in over "Fade In Millis".
  */
 public final class Visibility {
     /** What the ray trace last did with something Jade wanted to show (read by the playtest checks). */
@@ -33,12 +34,15 @@ public final class Visibility {
         long now = System.nanoTime();
         trackStare(hit, now);
         boolean show;
-        if (isCrouching()) {
+        if (!config().enabled.get()) {
+            byCrouch = true; // the mod is off: Jade shows as usual, at full strength
+            show = true;
+        } else if (isCrouching()) {
             byCrouch = true;
             show = true;
         } else {
             byCrouch = false;
-            show = DfjConfig.showAfterStaring && starePos != null && now - stareStart >= stareNanos();
+            show = config().showAfterStaring.get() && starePos != null && now - stareStart >= stareNanos();
         }
         lastDecision = show ? Decision.SHOWN : Decision.HIDDEN;
         return show;
@@ -65,14 +69,19 @@ public final class Visibility {
         }
     }
 
+    private static CClient config() {
+        if (AllConfigs.client() == null) AllConfigs.register();
+        return AllConfigs.client();
+    }
+
     private static long stareNanos() {
-        return (long) (DfjConfig.stareSeconds * 1_000_000_000L);
+        return (long) (config().stareSeconds.get() * 1_000_000_000L);
     }
 
     /** How opaque the tooltip should be now, 0 to 1. */
     public static float alpha() {
         if (byCrouch || starePos == null) return 1f;
-        int fade = DfjConfig.fadeInMillis;
+        int fade = config().fadeInMillis.get();
         if (fade <= 0) return 1f;
         long shownFor = System.nanoTime() - stareStart - stareNanos();
         return Math.max(0f, Math.min(1f, shownFor / (fade * 1_000_000f)));

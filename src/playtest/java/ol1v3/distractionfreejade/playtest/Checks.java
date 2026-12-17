@@ -1,6 +1,6 @@
 package ol1v3.distractionfreejade.playtest;
 
-import ol1v3.distractionfreejade.DfjConfig;
+import ol1v3.distractionfreejade.config.AllConfigs;
 import ol1v3.distractionfreejade.jade.Visibility;
 import ol1v3.distractionfreejade.platform.Platform;
 import ol1v3.comparator.api.CheckSet;
@@ -22,10 +22,15 @@ public final class Checks implements CheckSet {
         // java stare <seconds> <fade millis>: set both and restart the stare timer
         ol1v3.comparator.api.Checks.registerWithArgument("stare", arg -> {
             String[] parts = arg.trim().split("\\s+");
-            DfjConfig.stareSeconds = Double.parseDouble(parts[0]);
-            DfjConfig.fadeInMillis = Integer.parseInt(parts[1]);
+            AllConfigs.client().stareSeconds.set(Double.parseDouble(parts[0]));
+            AllConfigs.client().fadeInMillis.set(Integer.parseInt(parts[1]));
             Visibility.restartStare();
-            return ol1v3.comparator.api.Checks.result(true, "stare " + DfjConfig.stareSeconds + " s, fade " + DfjConfig.fadeInMillis + " ms");
+            return ol1v3.comparator.api.Checks.result(true, "stare " + AllConfigs.client().stareSeconds.get() + " s, fade " + AllConfigs.client().fadeInMillis.get() + " ms");
+        });
+        // java enabled true|false: the config toggle
+        ol1v3.comparator.api.Checks.registerWithArgument("enabled", arg -> {
+            AllConfigs.client().enabled.set(Boolean.parseBoolean(arg.trim()));
+            return ol1v3.comparator.api.Checks.result(true, "enabled " + AllConfigs.client().enabled.get());
         });
         // java alpha <min> <max>: the tooltip's fade is in that range
         ol1v3.comparator.api.Checks.registerWithArgument("alpha", arg -> {

@@ -1,5 +1,7 @@
 package ol1v3.distractionfreejade;
 
+import ol1v3.distractionfreejade.config.AllConfigs;
+
 
 /** Client-only setup, called by each loader's client entry after {@link DistractionFreeJade#init}. Never runs on a dedicated server. */
 public final class DistractionFreeJadeClient {
@@ -7,7 +9,7 @@ public final class DistractionFreeJadeClient {
     }
 
     public static void init() {
-        DfjConfig.load();
+        AllConfigs.register();
         DistractionFreeJade.LOG.info("{} client ready", DistractionFreeJade.NAME);
     }
 }

@@ -43,4 +43,12 @@ wait 5
 java jade HIDDEN
 shot standing_again
 
+# With the mod switched off in its config, Jade shows as usual.
+java enabled false
+wait 5
+java jade SHOWN
+java alpha 1 1
+shot disabled
+java enabled true
+
 logged director_ran /\[playtest\] finished/
